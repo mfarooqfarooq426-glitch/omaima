@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Care – Premium Car Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;900&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --red: #e61c1c;
+    --red-dark: #b01010;
+    --black: #0a0a0a;
+    --dark: #111111;
+    --dark2: #1a1a1a;
+    --dark3: #222222;
+    --grey: #888;
+    --light-grey: #ccc;
+    --white: #ffffff;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    transition: background 0.3s;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-icon { font-size: 26px; color: var(--red); }
+  .logo-text { line-height: 1; }
+  .logo-text .top { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; color: var(--white); }
+  .logo-text .sub { font-size: 9px; letter-spacing: 4px; color: var(--red); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--light-grey); font-size: 13px; font-weight: 500; letter-spacing: 1px; text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--white); }
+  .nav-right { display: flex; align-items: center; gap: 20px; }
+  .nav-phone { color: var(--light-grey); font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .nav-phone i { color: var(--red); }
+  .btn-book {
+    background: var(--red); color: var(--white);
+    padding: 10px 22px; font-size: 12px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    border: none; cursor: pointer; transition: background 0.2s;
+    text-decoration: none;
+  }
+  .btn-book:hover { background: var(--red-dark); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0505 60%, #0a0a0a 100%);
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(230,28,28,0.12) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 2; padding: 0 80px; max-width: 700px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(230,28,28,0.15); border: 1px solid rgba(230,28,28,0.4);
+    padding: 6px 16px; margin-bottom: 30px;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--red);
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 8vw, 110px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+  .hero-title span { color: var(--red); display: block; }
+  .hero-sub {
+    font-size: 16px; color: var(--grey); font-weight: 300;
+    letter-spacing: 1px; margin-bottom: 40px; line-height: 1.6;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--red); color: var(--white);
+    padding: 15px 36px; font-size: 13px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    border: none; cursor: pointer; transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 15px 36px; font-size: 13px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    border: 2px solid rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--white); }
+  .hero-car {
+    position: absolute; right: -40px; bottom: 0;
+    width: 65%; max-width: 900px;
+    filter: drop-shadow(-30px 0 60px rgba(230,28,28,0.2));
+    animation: carFloat 4s ease-in-out infinite;
+  }
+  @keyframes carFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .hero-dots { position: absolute; bottom: 40px; left: 80px; display: flex; gap: 10px; z-index: 2; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); cursor: pointer; transition: all 0.3s; }
+  .dot.active { background: var(--red); width: 24px; border-radius: 4px; }
+
+  /* ── SECTION HEADERS ── */
+  .section-label {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--red); font-weight: 600; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    letter-spacing: 1px; line-height: 1;
+  }
+
+  /* ── SERVICES ── */
+  #services { padding: 100px 60px; background: var(--dark); }
+  .services-header { margin-bottom: 60px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2px;
+  }
+  .service-card {
+    background: var(--dark2);
+    padding: 30px 20px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s; cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--red);
+    transition: width 0.3s;
+  }
+  .service-card:hover::before { width: 100%; }
+  .service-card:hover { background: var(--dark3); transform: translateY(-4px); }
+  .service-img {
+    width: 100%; height: 120px; object-fit: cover;
+    margin-bottom: 16px; filter: grayscale(30%);
+    transition: filter 0.3s;
+  }
+  .service-card:hover .service-img { filter: grayscale(0%); }
+  .service-icon { font-size: 28px; color: var(--red); margin-bottom: 12px; }
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .service-desc { font-size: 13px; color: var(--grey); line-height: 1.6; margin-bottom: 16px; }
+  .service-link {
+    font-size: 11px; color: var(--red); letter-spacing: 2px;
+    text-transform: uppercase; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+    text-decoration: none; transition: gap 0.2s;
+  }
+  .service-link:hover { gap: 12px; }
+
+  /* ── ABOUT ── */
+  #about { padding: 0; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; min-height: 500px; }
+  .about-img { position: relative; overflow: hidden; }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%); }
+  .about-img-overlay { position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(10,10,10,0.5)); }
+  .about-content {
+    background: var(--dark2); padding: 80px 60px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .about-content .section-title { margin-bottom: 20px; }
+  .about-text { font-size: 15px; color: var(--grey); line-height: 1.8; margin-bottom: 40px; }
+  .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .stat { }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px; color: var(--red); line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--grey); letter-spacing: 2px; text-transform: uppercase; }
+  .about-img2 { position: relative; overflow: hidden; }
+  .about-img2 img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%); }
+
+  /* ── GALLERY ── */
+  #gallery { padding: 100px 60px; background: var(--black); }
+  .gallery-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .gallery-item { position: relative; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; filter: grayscale(30%); }
+  .gallery-item:hover img { transform: scale(1.08); filter: grayscale(0%); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(230,28,28,0.7) 0%, transparent 50%);
+    opacity: 0; transition: opacity 0.3s;
+    display: flex; align-items: flex-end; padding: 20px;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-item:first-child { grid-column: span 2; aspect-ratio: auto; }
+
+  /* ── WHY CHOOSE US ── */
+  #why { padding: 100px 60px; background: var(--dark); }
+  .why-grid-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .why-features { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 40px; }
+  .feature-card {
+    background: var(--dark2); padding: 28px 20px;
+    border-top: 3px solid var(--red); text-align: center;
+    transition: transform 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-6px); }
+  .feature-icon { font-size: 32px; color: var(--red); margin-bottom: 14px; }
+  .feature-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .feature-desc { font-size: 12px; color: var(--grey); line-height: 1.6; }
+  .why-visual { position: relative; }
+  .why-img { width: 100%; height: 500px; object-fit: cover; }
+  .why-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--red); padding: 30px;
+    text-align: center;
+  }
+  .why-badge-num { font-family: 'Bebas Neue', sans-serif; font-size: 60px; line-height: 1; }
+  .why-badge-text { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+
+  /* ── REVIEWS ── */
+  #reviews { padding: 100px 60px; background: var(--black); }
+  .reviews-header { text-align: center; margin-bottom: 60px; }
+  .reviews-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .review-card {
+    background: var(--dark2); padding: 30px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .review-card:hover { border-color: var(--red); }
+  .review-stars { color: var(--red); margin-bottom: 16px; font-size: 14px; }
+  .review-text { font-size: 14px; color: var(--light-grey); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 14px; }
+  .reviewer-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--red); display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700; color: var(--white);
+    flex-shrink: 0;
+  }
+  .reviewer-name { font-size: 14px; font-weight: 700; }
+  .reviewer-sub { font-size: 12px; color: var(--grey); }
+
+  /* ── CONTACT ── */
+  #contact { padding: 100px 60px; background: var(--dark); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; }
+  .contact-info .section-title { margin-bottom: 30px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+  .contact-icon { width: 40px; height: 40px; background: rgba(230,28,28,0.1); border: 1px solid rgba(230,28,28,0.3); display: flex; align-items: center; justify-content: center; color: var(--red); flex-shrink: 0; }
+  .contact-detail-label { font-size: 11px; color: var(--grey); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+  .contact-detail-val { font-size: 14px; color: var(--light-grey); }
+  .social-links { display: flex; gap: 12px; margin-top: 40px; }
+  .social-link { width: 40px; height: 40px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--grey); text-decoration: none; transition: all 0.2s; }
+  .social-link:hover { border-color: var(--red); color: var(--red); }
+  .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: span 2; }
+  .form-group label { font-size: 11px; color: var(--grey); letter-spacing: 2px; text-transform: uppercase; }
+  .form-group input, .form-group select, .form-group textarea {
+    background: var(--dark3); border: 1px solid var(--border);
+    color: var(--white); padding: 14px 16px; font-family: 'Barlow', sans-serif;
+    font-size: 14px; outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--red); }
+  .form-group select option { background: var(--dark3); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .btn-send {
+    grid-column: span 2; background: var(--red); color: var(--white);
+    padding: 16px; font-size: 13px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; border: none; cursor: pointer; transition: background 0.2s;
+  }
+  .btn-send:hover { background: var(--red-dark); }
+
+  /* ── MAP ── */
+  .map-section { height: 350px; }
+  .map-section iframe { width: 100%; height: 100%; border: none; filter: grayscale(60%) contrast(1.1); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--dark2); border-top: 1px solid var(--border); }
+  .footer-main { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 50px; padding: 70px 60px; }
+  .footer-about { }
+  .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; text-decoration: none; }
+  .footer-desc { font-size: 13px; color: var(--grey); line-height: 1.8; }
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 20px; color: var(--white);
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a { color: var(--grey); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--red); }
+  .footer-contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--grey); font-size: 13px; }
+  .footer-contact-item i { color: var(--red); width: 14px; }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 20px 60px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 12px; color: var(--grey); }
+  .footer-legal { display: flex; gap: 24px; }
+  .footer-legal a { font-size: 12px; color: var(--grey); text-decoration: none; transition: color 0.2s; }
+  .footer-legal a:hover { color: var(--white); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── HAMBURGER ── */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; border: none; background: none; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img, .about-img2 { height: 300px; display: block; }
+    .why-grid-wrap { grid-template-columns: 1fr; }
+    .footer-main { grid-template-columns: 1fr 1fr; }
+    .reviews-track { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links, .nav-phone { display: none; }
+    .hamburger { display: flex; }
+    .hero-content { padding: 0 30px; max-width: 100%; }
+    .hero-car { width: 100%; right: 0; opacity: 0.3; }
+    #services { padding: 60px 20px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    #about, #gallery, #why, #reviews, #contact { padding: 60px 20px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child { grid-column: span 1; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-main { grid-template-columns: 1fr; padding: 40px 20px; }
+    .footer-bottom { flex-direction: column; gap: 12px; padding: 20px; }
+    .why-features { grid-template-columns: 1fr 1fr; }
+    .hero-title { font-size: 60px; }
+  }
+
+  /* ── MOBILE MENU ── */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 999;
+    background: var(--black); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 32px;
+    transform: translateX(100%); transition: transform 0.4s ease;
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a { font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: var(--white); text-decoration: none; letter-spacing: 3px; transition: color 0.2s; }
+  .mobile-menu a:hover { color: var(--red); }
+  .mobile-close { position: absolute; top: 20px; right: 20px; font-size: 30px; color: var(--white); cursor: pointer; background: none; border: none; }
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+  <a href="#hero" onclick="toggleMenu()">Home</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="logo">
+    <i class="fas fa-car logo-icon"></i>
+    <div class="logo-text">
+      <div class="top">AUTO CARE</div>
+      <div class="sub">Premium Car Services</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-phone"><i class="fas fa-phone"></i> +92 300 1234567</div>
+    <a href="#contact" class="btn-book">Book Appointment</a>
+    <button class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-shield-alt"></i> Trusted Premium Service</div>
+    <h1 class="hero-title">
+      Premium Auto Care
+      <span>& Car Services</span>
+    </h1>
+    <p class="hero-sub">Professional repair, detailing &amp; maintenance solutions.<br>Your car deserves the best.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Book Service</a>
+      <a href="#services" class="btn-outline">Explore Services</a>
+    </div>
+  </div>
+  <img class="hero-car" src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=900&q=80" alt="Sports Car" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/2019_Porsche_911_Carrera_4S_%28992%29%2C_front_8.12.19.jpg/1280px-2019_Porsche_911_Carrera_4S_%28992%29%2C_front_8.12.19.jpg'">
+  <div class="hero-dots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title">We Provide The Best<br>Car Services</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-tint"></i></div>
+      <div class="service-name">Car Wash</div>
+      <p class="service-desc">Premium exterior &amp; interior car wash services.</p>
+      <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-cogs"></i></div>
+      <div class="service-name">Engine Repair</div>
+      <p class="service-desc">Expert engine repair &amp; replacement by certified technicians.</p>
+      <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-oil-can"></i></div>
+      <div class="service-name">Oil Change</div>
+      <p class="service-desc">Quality oil change with premium oils for peak performance.</p>
+      <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-circle-notch"></i></div>
+      <div class="service-name">Tire Services</div>
+      <p class="service-desc">Tire replacement, balancing &amp; alignment.</p>
+      <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+      <div class="service-name">Car Detailing</div>
+      <p class="service-desc">Professional detailing for showroom shine.</p>
+      <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-snowflake"></i></div>
+      <div class="service-name">AC Repair</div>
+      <p class="service-desc">AC repair &amp; gas refill services by experts.</p>
+      <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-battery-full"></i></div>
+      <div class="service-name">Battery Replacement</div>
+      <p class="service-desc">Reliable battery check &amp; replacement services.</p>
+      <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-couch"></i></div>
+      <div class="service-name">Interior Cleaning</div>
+      <p class="service-desc">Deep interior cleaning &amp; sanitization.</p>
+      <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=600&q=80" alt="Mechanic">
+      <div class="about-img-overlay"></div>
+    </div>
+    <div class="about-content reveal">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">We Are Dedicated To<br>Keep Your Car Perfect</h2>
+      <p class="about-text">Auto Care is your trusted partner in premium car care. We provide high-quality repair, detailing and maintenance services with the latest equipment and expert technicians. Customer satisfaction is our top priority.</p>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat"><div class="stat-num">5000+</div><div class="stat-label">Cars Repaired</div></div>
+        <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Customer Support</div></div>
+        <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Certified Technicians</div></div>
+      </div>
+    </div>
+    <div class="about-img2">
+      <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80" alt="Garage">
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-top reveal">
+    <div>
+      <div class="section-label">Our Gallery</div>
+      <h2 class="section-title">See Our Work</h2>
+    </div>
+    <a href="#" class="btn-primary">View More Gallery</a>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=800&q=80" alt="Car Work 1">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&q=80" alt="Car Work 2">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Car Work 3">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80" alt="Car Work 4">
+      <div class="gallery-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="why-grid-wrap">
+    <div class="reveal">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">Quality Service<br>You Can Trust</h2>
+      <div class="why-features">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-user-check"></i></div>
+          <div class="feature-name">Certified Mechanics</div>
+          <p class="feature-desc">Skilled &amp; certified professional technicians.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+          <div class="feature-name">Fast Service</div>
+          <p class="feature-desc">We value your time and provide quick turnaround.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-tools"></i></div>
+          <div class="feature-name">Genuine Parts</div>
+          <p class="feature-desc">We use only high quality genuine parts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-tag"></i></div>
+          <div class="feature-name">Affordable Pricing</div>
+          <p class="feature-desc">Best services at competitive prices.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-microchip"></i></div>
+          <div class="feature-name">Premium Equipment</div>
+          <p class="feature-desc">Advanced tools for accurate service.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-star"></i></div>
+          <div class="feature-name">Customer Satisfaction</div>
+          <p class="feature-desc">100% customer satisfaction is our goal.</p>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <img class="why-img" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=700&q=80" alt="Premium Car">
+      <div class="why-badge">
+        <div class="why-badge-num">100%</div>
+        <div class="why-badge-text">Satisfaction Guaranteed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div class="section-label">Customer Reviews</div>
+    <h2 class="section-title">What Our Clients Say</h2>
+  </div>
+  <div class="reviews-track">
+    <div class="review-card reveal">
+      <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="review-text">"Excellent service! My car looks brand new. Highly recommended to everyone!"</p>
+      <div class="reviewer"><div class="reviewer-avatar">AK</div><div><div class="reviewer-name">Ali Khan</div><div class="reviewer-sub">Regular Customer</div></div></div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="review-text">"Professional staff and amazing customer support. Very impressed with the quality."</p>
+      <div class="reviewer"><div class="reviewer-avatar">SA</div><div><div class="reviewer-name">Sara Ahmed</div><div class="reviewer-sub">Loyal Customer</div></div></div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="review-text">"Best car service center in town. Very satisfied with the results. Will come again!"</p>
+      <div class="reviewer"><div class="reviewer-avatar">BH</div><div><div class="reviewer-name">Bilal Hussain</div><div class="reviewer-sub">Happy Customer</div></div></div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="review-text">"They treated my car like their own. Great work done by the team. Highly satisfied!"</p>
+      <div class="reviewer"><div class="reviewer-avatar">HM</div><div><div class="reviewer-name">Hina Malik</div><div class="reviewer-sub">Valued Customer</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="section-label">Contact Us</div>
+      <h2 class="section-title">Get In Touch</h2>
+      <br>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+        <div><div class="contact-detail-label">Phone</div><div class="contact-detail-val">+92 300 1234567</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <div><div class="contact-detail-label">Email</div><div class="contact-detail-val">info@autocare.com</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div><div class="contact-detail-label">Address</div><div class="contact-detail-val">123 Auto Street, Lahore, Pakistan</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+        <div><div class="contact-detail-label">Hours</div><div class="contact-detail-val">Mon – Sat: 9:00 AM – 7:00 PM<br>Sunday: Closed</div></div>
+      </div>
+      <div class="social-links">
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="Enter your phone">
+      </div>
+      <div class="form-group">
+        <label>Car Model</label>
+        <input type="text" placeholder="e.g. Toyota Corolla 2020">
+      </div>
+      <div class="form-group">
+        <label>Service Type</label>
+        <select>
+          <option value="">Select Service</option>
+          <option>Car Wash</option>
+          <option>Engine Repair</option>
+          <option>Oil Change</option>
+          <option>Tire Services</option>
+          <option>Car Detailing</option>
+          <option>AC Repair</option>
+          <option>Battery Replacement</option>
+          <option>Interior Cleaning</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Message</label>
+        <textarea placeholder="Write your message here..."></textarea>
+      </div>
+      <button class="btn-send" onclick="sendInquiry()">Send Inquiry</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3402.0!2d74.3587!3d31.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDMxJzEzLjQiTiA3NMKwMjEnMzEuMyJF!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s"
+    allowfullscreen="" loading="lazy">
+  </iframe>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-about">
+      <a href="#" class="footer-logo">
+        <i class="fas fa-car" style="color:var(--red);font-size:22px"></i>
+        <div class="logo-text">
+          <div class="top">AUTO CARE</div>
+          <div class="sub">Premium Car Services</div>
+        </div>
+      </a>
+      <p class="footer-desc">We provide professional car repair, maintenance &amp; detailing services with premium quality.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul class="footer-links">
+        <li><a href="#services">Car Detailing</a></li>
+        <li><a href="#services">Engine Repair</a></li>
+        <li><a href="#services">Oil Change</a></li>
+        <li><a href="#services">Tire Service</a></li>
+        <li><a href="#services">AC Repair</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Info</h4>
+      <div class="footer-contact-item"><i class="fas fa-phone"></i> +92 300 1234567</div>
+      <div class="footer-contact-item"><i class="fas fa-envelope"></i> info@autocare.com</div>
+      <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> 123 Auto Street, Lahore, Pakistan</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Auto Care. All Rights Reserved.</div>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile Menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.background = window.scrollY > 50
+      ? 'rgba(10,10,10,0.98)'
+      : 'rgba(10,10,10,0.95)';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+
+  // Send inquiry
+  function sendInquiry() {
+    const inputs = document.querySelectorAll('.contact-form input, .contact-form select, .contact-form textarea');
+    let allFilled = true;
+    inputs.forEach(inp => {
+      if (!inp.value.trim()) { inp.style.borderColor = 'var(--red)'; allFilled = false; }
+      else inp.style.borderColor = 'var(--border)';
+    });
+    if (allFilled) {
+      const btn = document.querySelector('.btn-send');
+      btn.textContent = '✓ Inquiry Sent!';
+      btn.style.background = '#1a8a1a';
+      setTimeout(() => {
+        btn.textContent = 'Send Inquiry';
+        btn.style.background = '';
+        inputs.forEach(inp => inp.value = '');
+      }, 3000);
+    }
+  }
+
+  // Hero dots animation
+  let currentDot = 0;
+  const dots = document.querySelectorAll('.dot');
+  setInterval(() => {
+    dots[currentDot].classList.remove('active');
+    currentDot = (currentDot + 1) % dots.length;
+    dots[currentDot].classList.add('active');
+  }, 3000);
+</script>
+</body>
+</html>
